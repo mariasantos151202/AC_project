@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 import matplotlib
-matplotlib.use("Agg")                      # WSL: só grava imagens, sem janela
+matplotlib.use("Agg")                     
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
