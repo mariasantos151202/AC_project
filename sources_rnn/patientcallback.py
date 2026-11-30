@@ -1,6 +1,6 @@
-import source.config as config
-from source.config import *
-from source.helpers import weighted_accuracy
+import sources_rnn.config as config
+from sources_rnn.config import *
+from sources_rnn.helpers import weighted_accuracy
 
 class PatientWACallback(keras.callbacks.Callback):
 
