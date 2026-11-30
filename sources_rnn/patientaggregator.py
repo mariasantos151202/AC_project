@@ -1,7 +1,7 @@
 import pandas as pd
 import numpy as np
 from collections import defaultdict
-import sources_rnn.config as config
+import source.config as config
 
  
 METRIC_W=config.CFG

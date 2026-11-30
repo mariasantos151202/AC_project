@@ -3,9 +3,9 @@ import numpy as np
 from IPython.display import Markdown,display
 
 from collections import defaultdict
-import sources_rnn.config as config
-from sources_rnn.config import *
-#from sources_rnn.patientaggregator import PatientAggregator
+import source.config as config
+from source.config import *
+#from source.patientaggregator import PatientAggregator
 
 METRIC_W=config.METRIC_W
 
@@ -31,7 +31,7 @@ def _confusion_df(y_true, y_pred):
 
 
 #Matriz de confusão para a classe de interesse "Present".
-#sources_rnn:https://www.analyticsvidhya.com/blog/2021/06/confusion-matrix-for-multi-class-classification/
+#Source:https://www.analyticsvidhya.com/blog/2021/06/confusion-matrix-for-multi-class-classification/
 def conf_matrix_calc(m: pd.DataFrame|np.ndarray) -> pd.DataFrame:
 
     arr =  m.to_numpy() if (isinstance(m, pd.DataFrame)) else m
@@ -50,14 +50,13 @@ def conf_matrix_calc(m: pd.DataFrame|np.ndarray) -> pd.DataFrame:
     ])
 
 #Converte a matrix 3*3 para cada classe num dicionário
-def cm_to_row(cm: np.ndarray|pd.DataFrame) -> dict:
+def cm_to_row(cm: np.ndarray) -> dict:
     """3x3 matrix ([true, predicted]) -> flat dict, one column per cell."""
-    arr = cm.to_numpy() if isinstance(cm, pd.DataFrame) else cm
     return {
-        f"true_{CLASSES[i]}__pred_{CLASSES[j]}": (int(arr[i, j]))
-        for i in range(len(CLASSES))
-        for j in range(len(CLASSES))
+        f"true_{CLASSES[i]}__pred_{CLASSES[j]}": int(cm[i, j])
+        for i in range(len(CLASSES)) for j in range(len(CLASSES))
     }
+
 
 #Converte matriz de confusão binária 
 def added_metrics(M: pd.DataFrame) -> dict:

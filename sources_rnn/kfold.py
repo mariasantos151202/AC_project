@@ -1,4 +1,4 @@
-from sources_rnn.config import *
+from source.config import *
 
 
 def split_fold(y, pid, k, fold=0):

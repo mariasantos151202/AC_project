@@ -1,9 +1,9 @@
-from sources_rnn.patientaggregator import PatientAggregator
-import sources_rnn.config as config 
-from sources_rnn.config import keras
-from sources_rnn.murmurtrainer import MurmurTrainer
+from source.patientaggregator import PatientAggregator
+import source.config as config 
+from source.config import keras
+from source.murmurtrainer import MurmurTrainer
 import numpy as np
-from sources_rnn.helpers import export_csv
+from source.helpers import export_csv
 import os
 
 def train_model(model:keras.Model, weight_mode:str, aggregator:PatientAggregator, data:dict, epochs_requested:int, fold:int, seed=None, optimizer:keras.optimizers.Optimizer|None=None):

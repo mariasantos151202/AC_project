@@ -1,8 +1,8 @@
-import sources_rnn.config as config
-from sources_rnn.config import *
-from sources_rnn.patientaggregator import PatientAggregator
-from sources_rnn.patientcallback import PatientWACallback
-from sources_rnn.helpers import _confusion_df, confusion_matrix_values, _to_df, weighted_accuracy, conf_matrix_calc, added_metrics, cm_to_row, export_csv, export_rows
+import source.config as config
+from source.config import *
+from source.patientaggregator import PatientAggregator
+from source.patientcallback import PatientWACallback
+from source.helpers import _confusion_df, confusion_matrix_values, _to_df, weighted_accuracy, conf_matrix_calc, added_metrics, cm_to_row, export_csv, export_rows
 
 
 class MurmurTrainer:
@@ -230,14 +230,14 @@ def summarize_cv(aggregator:PatientAggregator, model:keras.Model, run_id:str=run
         model_name= name
     )
 
-    mean_cm = np.mean(np.stack(cms, axis=0), axis=0)
+    pooled_cm=np.sum(cms, axis=0)
     
     export_csv(
         path=POOL_CM_PATH,
         data={
             "run_id":run_id,
             "n_params": n_params,
-            **cm_to_row(mean_cm)
+            **cm_to_row(pooled_cm)
         },
         model_name=name
     )
