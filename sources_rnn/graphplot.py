@@ -1,7 +1,7 @@
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
-import source.config as config
-from source.config import *
+import sources_rnn.config as config
+from sources_rnn.config import *
 
 
 def plot_histories(kfold:int, model_name:str,ylim_loss=None):
@@ -11,10 +11,11 @@ def plot_histories(kfold:int, model_name:str,ylim_loss=None):
         ncols=2,
         figsize=(13,4)
     )
-    
+    fig.suptitle(f"{model_name}_fold_{kfold}")
+    max_epochs=0
+
     for model, h in config.HISTORY_DICT.items():
         name=model.split("_")[0]
-        fig.suptitle(f"{model_name}_fold_{kfold}")
         
         ep = np.arange(1, len(h["loss"]) + 1)
         axes[0].plot(ep, h["loss"], "--", color="blue", alpha=0.7)
@@ -28,10 +29,17 @@ def plot_histories(kfold:int, model_name:str,ylim_loss=None):
     
     axes[0].set_title(f"Loss plot")
     axes[1].set_title(f"Accuracy plot") 
+
+    if max_epochs <= 15:
+        x_step=2
+    elif max_epochs <= 30:
+        x_step = 2
     
     for ax in axes:
-        ax.set_xlabel("epoch"); 
-        ax.xaxis.set_major_locator(MultipleLocator(1.0))
+        ax.set_xlabel("epoch");
+        if max_epochs > 0:
+            ax.set_xlim(1, max_epochs) 
+        ax.xaxis.set_major_locator(MultipleLocator(x_step))
         ax.yaxis.set_major_locator(MultipleLocator(0.3))
         ax.grid(alpha=0.3)
 
@@ -93,9 +101,6 @@ def plot_metrics(path:str|Path|None=None):
             )
             ax.bar_label(bars, fmt="%.2f", fontsize=7, padding=2)
 
-            #media das folds;
-            ax.axhline(sub[metric].mean(), ls="--", lw=1, color=f"gray")
-
         ax.set_title(metric)
         ax.set_xlabel("fold")
         ax.set_xticks(x)
@@ -106,7 +111,6 @@ def plot_metrics(path:str|Path|None=None):
 
     handles,labels=axes[0].get_legend_handles_labels()
     handles.append(Line2D([],[],ls="--",color="gray"))
-    labels.append("mean over folds")
 
     fig.legend(
         handles,
